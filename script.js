@@ -198,8 +198,8 @@ window.addEventListener("resize", () => {
   if (site.classList.contains("show")) initScratch();
 });
 
-// =============== Countdown (7:00 PM India time) ===============
-const target = new Date("2027-01-01T19:00:00+05:30").getTime();
+// =============== Countdown (6:30 PM India time) ===============
+const target = new Date("2027-01-01T18:30:00+05:30").getTime();
 const pad = n => String(n).padStart(2, "0");
 function tick() {
   let d = Math.max(0, target - Date.now());
