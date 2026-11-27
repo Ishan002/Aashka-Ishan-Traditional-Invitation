@@ -225,27 +225,77 @@ body.locked{overflow:hidden}
 .sec-title.light{color:var(--gold-l)}
 .sec-sub{margin-top:6px;font-size:19px;font-style:italic;color:var(--gold-d)}
 
-/* Scratch */
-.scratch-section{
+/* Envelope */
+.envelope-section{
   background:
     radial-gradient(circle at 10% 20%,rgba(240,138,36,.12),transparent 40%),
     radial-gradient(circle at 90% 80%,rgba(165,25,43,.10),transparent 40%),
     var(--cream);
+  padding-bottom:70px;
 }
-.scratch-container{
-  position:relative;width:min(340px,90vw);height:220px;margin:30px auto 0;
-  border-radius:20px;overflow:hidden;
-  box-shadow:0 0 0 3px var(--gold),0 0 0 8px var(--maroon2),0 20px 40px rgba(92,10,20,.3);
+.envelope{
+  position:relative;width:min(340px,88vw);height:220px;margin:190px auto 0;cursor:pointer;
+  filter:drop-shadow(0 22px 30px rgba(92,10,20,.35));
 }
-.hidden-date{
-  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,#6e0c1b,#4a0712);color:var(--gold-l);
+.env-back{
+  position:absolute;inset:0;border-radius:10px;
+  background:linear-gradient(160deg,#6e0c1b,#3d0610);
+  border:2px solid var(--gold);z-index:1;
 }
-.hidden-date .hd-small{font-family:'Cinzel',serif;letter-spacing:4px;font-size:13px;text-transform:uppercase;opacity:.85}
-.hidden-date h1{font-family:'Cinzel',serif;font-size:32px;margin:6px 0;color:#ffe08a}
-.hidden-date h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:32px;color:#fff}
-.hidden-date p{font-size:18px;letter-spacing:1px;margin-top:4px}
-#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:2}
+.env-letter{
+  position:absolute;left:5%;right:5%;bottom:6px;height:94%;z-index:2;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(180deg,#fffdf6,#fff1d6);
+  border:2px solid var(--gold);border-radius:8px;
+  box-shadow:inset 0 0 0 5px #fffdf6,inset 0 0 0 6px rgba(212,175,55,.6);
+  color:var(--maroon2);
+}
+.m-letter{position:absolute;width:190px;height:190px;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.12}
+.env-letter > *:not(.mandala){position:relative}
+.env-letter .hd-small{font-family:'Cinzel',serif;letter-spacing:4px;font-size:12px;text-transform:uppercase;color:var(--gold-d)}
+.env-letter h1{font-family:'Cinzel',serif;font-size:clamp(22px,7vw,28px);margin:6px 0 2px;color:var(--red)}
+.env-letter h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:32px;color:var(--gold-d);line-height:1.2}
+.env-letter .time{font-size:19px;font-weight:600;letter-spacing:1px}
+.env-front{
+  position:absolute;inset:0;z-index:3;border-radius:10px;
+  background:linear-gradient(200deg,#8b1426,#5c0a14);
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+}
+.env-front::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to top right,transparent calc(50% - 1px),rgba(212,175,55,.7) 50%,transparent calc(50% + 1px)) left bottom/50% 100% no-repeat,
+    linear-gradient(to top left,transparent calc(50% - 1px),rgba(212,175,55,.7) 50%,transparent calc(50% + 1px)) right bottom/50% 100% no-repeat;
+}
+.env-flap{
+  position:absolute;left:0;right:0;top:0;height:60%;z-index:4;
+  background:linear-gradient(180deg,#a5192b,#6e0c1b);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transition:transform .9s cubic-bezier(.6,0,.3,1);
+}
+.env-seal{
+  position:absolute;left:50%;top:60%;z-index:5;transform:translate(-50%,-50%);
+  width:62px;height:62px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 30%,#fff3b0,#d4af37 55%,#8b6a08);
+  color:#fff;font-family:'Cinzel Decorative',serif;font-weight:700;font-size:22px;
+  text-shadow:0 1px 3px rgba(80,40,0,.6);
+  box-shadow:0 0 0 3px #7d1022,0 0 0 5px var(--gold),0 0 22px rgba(255,200,80,.7);
+  transition:opacity .4s ease,transform .4s ease;
+  animation:pulse 2.4s ease-in-out infinite;
+}
+.envelope.open{cursor:default}
+.envelope.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(1.4);animation:none}
+.envelope.open .env-flap{transform:rotateX(180deg);animation:flapBack 0s .45s forwards}
+.envelope.open .env-letter{animation:letterOut 1.6s .5s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes flapBack{to{z-index:1}}
+@keyframes letterOut{
+  0%{transform:translateY(0);z-index:2}
+  55%{transform:translateY(-82%);z-index:2}
+  56%{transform:translateY(-82%);z-index:6}
+  100%{transform:translateY(-38%) scale(1.06);z-index:6;box-shadow:inset 0 0 0 5px #fffdf6,inset 0 0 0 6px rgba(212,175,55,.6),0 18px 40px rgba(92,10,20,.35)}
+}
 
 /* Venue */
 .venue{background:linear-gradient(180deg,var(--cream),#f9e7c4)}

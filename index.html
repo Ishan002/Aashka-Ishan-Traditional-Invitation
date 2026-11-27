@@ -84,18 +84,22 @@
   <div class="scroll-cue"><span>Scroll</span><i></i></div>
 </section>
 
-<!-- SCRATCH -->
-<section class="section scratch-section">
+<!-- ENVELOPE -->
+<section class="section envelope-section">
   <h2 class="sec-title reveal">Shubh Muhurat</h2>
-  <p class="sec-sub reveal">Scratch the golden card to reveal our special day</p>
-  <div class="scratch-container reveal">
-    <div class="hidden-date">
+  <p class="sec-sub reveal" id="envHint">Keep scrolling — the envelope opens by itself ✉</p>
+  <div class="envelope" id="envelope" role="button" aria-label="Open envelope">
+    <div class="env-back"></div>
+    <div class="env-letter">
+      <div class="mandala m-letter"></div>
       <p class="hd-small">Friday</p>
       <h1>01 January 2027</h1>
       <h3>Sagai Ceremony</h3>
-      <p>6:30 PM Onwards</p>
+      <p class="time">6:30 PM Onwards</p>
     </div>
-    <canvas id="scratchCanvas"></canvas>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="env-seal">AI</div>
   </div>
 </section>
 
