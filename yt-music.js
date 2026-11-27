@@ -2,7 +2,7 @@
 // Falls back to the bundled music.mp3 if YouTube can't load.
 (function () {
   const VIDEO_ID = "3qpxJEp4Ec4";
-  const START_AT = 0; // seconds
+  const START_AT = 21; // seconds
   const audio = document.getElementById("music");
   if (!audio) return;
 
@@ -23,12 +23,13 @@
   window.onYouTubeIframeAPIReady = function () {
     player = new YT.Player("ytMusic", {
       videoId: VIDEO_ID,
-      playerVars: { autoplay: 0, controls: 0, start: START_AT, loop: 1, playlist: VIDEO_ID, playsinline: 1, rel: 0 },
+      playerVars: { autoplay: 0, controls: 0, start: START_AT, playsinline: 1, rel: 0 },
       events: {
         onReady: () => { ready = true; player.setVolume(100); if (wantPlay && usingYT) player.playVideo(); },
         onError: () => { failed = true; if (wantPlay) fallback(); },
         onStateChange: (e) => {
           // only one song at a time: YouTube playing => local file stops
+          if (e.data === 0) { player.seekTo(START_AT, true); player.playVideo(); return; } // loop back to the chosen line
           if (e.data === 1) { if (usingYT && wantPlay) nativePause(); else player.pauseVideo(); }
         }
       }
