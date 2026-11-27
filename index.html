@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aashka ❤️ Ishan | Sagai Invitation</title>
+<meta name="description" content="You are invited to the engagement of Aashka &amp; Ishan — 01 January 2027, 7:00 PM, Govardhan Banquet &amp; Lawns, Vadodara">
+<meta property="og:title" content="Aashka ❤️ Ishan | Engagement Invitation">
+<meta property="og:description" content="01 January 2027 · 7:00 PM onwards · Govardhan Banquet &amp; Lawns, Vadodara">
+<meta name="theme-color" content="#5c0a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Noto+Serif+Gujarati:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+<!-- ============ ENTRY / DOORS ============ -->
+<div id="entry">
+  <div class="door door-left"><div class="door-frame"><div class="mandala m-door"></div></div></div>
+  <div class="door door-right"><div class="door-frame"><div class="mandala m-door"></div></div></div>
+
+  <div class="entry-center" id="openInvite">
+    <p class="entry-shloka">॥ શ્રી ગણેશાય નમઃ ॥</p>
+    <div class="seal-wrap">
+      <div class="mandala m-seal"></div>
+      <div class="seal">AI</div>
+    </div>
+    <p class="tap">Tap To Open</p>
+  </div>
+</div>
+
+<!-- ============ WEBSITE ============ -->
+<div id="site">
+
+<audio id="music" loop preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
+<button id="musicBtn" aria-label="Toggle music"><span class="note">♪</span></button>
+
+<!-- Marigold toran -->
+<div class="toran" id="toran"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="mandala m-hero"></div>
+
+  <div class="arch-card reveal">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+
+    <div class="ganesh">
+      <div class="kalash">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 4c3 4 8 6 8 11a8 8 0 0 1-16 0c0-5 5-7 8-11z" fill="#e8762b"/>
+          <path d="M18 22c4-3 9-4 14-4s10 1 14 4l-3 3H21z" fill="#3e7d3a"/>
+          <path d="M20 25h24c6 6 8 13 6 20-2 8-9 13-18 13S16 53 14 45c-2-7 0-14 6-20z" fill="#d4af37"/>
+          <path d="M16 38h32" stroke="#8b1a1a" stroke-width="3"/>
+          <circle cx="32" cy="46" r="4" fill="#8b1a1a"/>
+        </svg>
+      </div>
+      <p class="shloka">॥ શ્રી ગણેશાય નમઃ ॥</p>
+    </div>
+
+    <h3 class="invite-line">You are cordially invited to the<br><span>Engagement Ceremony</span> of</h3>
+
+    <div class="couple">
+      <h1 class="name">Aashka</h1>
+      <p class="parents">D/o Dhaval Shah<br>Priti Shah</p>
+
+      <div class="rings-row">
+        <span class="diya"><span class="flame"></span></span>
+        <img src="rings.png" class="rings" alt="Engagement rings">
+        <span class="diya"><span class="flame"></span></span>
+      </div>
+
+      <h1 class="name">Ishan</h1>
+      <p class="parents">S/o Mehul Shah<br>Sheetal Shah</p>
+    </div>
+
+    <div class="ornament-divider"><span></span><i>❖</i><span></span></div>
+
+    <p class="subtitle">Together with our families, we seek your gracious presence<br>and blessings as we begin this beautiful journey.</p>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll</span><i></i></div>
+</section>
+
+<!-- SCRATCH -->
+<section class="section scratch-section">
+  <h2 class="sec-title reveal">Shubh Muhurat</h2>
+  <p class="sec-sub reveal">Scratch the golden card to reveal our special day</p>
+  <div class="scratch-container reveal">
+    <div class="hidden-date">
+      <p class="hd-small">Friday</p>
+      <h1>01 January 2027</h1>
+      <h3>Sagai Ceremony</h3>
+      <p>7:00 PM Onwards</p>
+    </div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section class="section venue">
+  <div class="jharokha reveal">
+    <h2 class="sec-title light">Venue</h2>
+    <div class="venue-icon">🪔</div>
+    <h3 class="venue-name">Govardhan Banquet &amp; Lawns</h3>
+    <p class="venue-addr">Dena Road, Opp. Shubham Elite,<br>Harni, Vadodara,<br>Gujarat 390022, India</p>
+    <a class="btn-gold" target="_blank" rel="noopener"
+       href="https://maps.google.com/maps?sca_esv=e727498416206bc8&amp;udm&amp;fvr=1&amp;pvq=Cg0vZy8xMWxsXzJrdjhuIgYKABACGAOJARkLTT_aziG3&amp;lqi=ChZnb3ZhcmRoYW4gYmFucXVldCBoYWxskgELZXZlbnRfdmVudWWqAQDgAQCKAgthMVRUajd5SlFpTQ&amp;vet=10CAAQoqAOahcKEwj48K7V_KaYAxUAAAAAHQAAAAAQCQ..i&amp;cs=0&amp;um=1&amp;ie=UTF-8&amp;fb=1&amp;gl=us&amp;sa=X&amp;ftid=0x395fcf1da16aa39d:0xb721ceda3f4d0b19">
+      Open in Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="section countdown">
+  <h2 class="sec-title reveal">Countdown Begins</h2>
+  <p class="sec-sub reveal">to the auspicious evening</p>
+  <div class="timer reveal">
+    <div class="box"><span id="days">00</span><p>Days</p></div>
+    <div class="box"><span id="hours">00</span><p>Hours</p></div>
+    <div class="box"><span id="minutes">00</span><p>Minutes</p></div>
+    <div class="box"><span id="seconds">00</span><p>Seconds</p></div>
+  </div>
+</section>
+
+<!-- BLESSINGS -->
+<section class="section blessings">
+  <div class="arch-card reveal">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="mandala m-small"></div>
+    <h2 class="sec-title">Bless Our Beginning</h2>
+    <p class="bless-text">A celebration of love, a promise of forever.<br>
+      As we take our first steps towards a beautiful journey together,
+      your presence and blessings will make our special day complete.</p>
+    <p class="gujarati">"સ્નેહના આ પાવન બંધનને આપના આશીર્વાદથી વધુ મંગલમય બનાવો."</p>
+    <div class="ornament-divider"><span></span><i>❖</i><span></span></div>
+    <p class="regards">With love &amp; regards,</p>
+    <h3 class="family">Shah Family</h3>
+    <p class="relatives">All Relatives &amp; Friends</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="mandala m-footer"></div>
+  <p class="foot-line">We can't wait to celebrate with you</p>
+  <h1 class="foot-names">Ishan <span class="heart">❤️</span> Aashka</h1>
+  <p class="foot-date">01 · 01 · 2027</p>
+</footer>
+
+</div>
+
+<div id="petals"></div>
+<script src="script.js"></script>
+</body>
+</html>
