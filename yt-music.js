@@ -26,13 +26,18 @@
       playerVars: { autoplay: 0, controls: 0, start: START_AT, loop: 1, playlist: VIDEO_ID, playsinline: 1, rel: 0 },
       events: {
         onReady: () => { ready = true; player.setVolume(100); if (wantPlay && usingYT) player.playVideo(); },
-        onError: () => { failed = true; if (wantPlay) fallback(); }
+        onError: () => { failed = true; if (wantPlay) fallback(); },
+        onStateChange: (e) => {
+          // only one song at a time: YouTube playing => local file stops
+          if (e.data === 1) { if (usingYT && wantPlay) nativePause(); else player.pauseVideo(); }
+        }
       }
     });
   };
 
   function fallback() {
     usingYT = false;
+    try { if (player && player.stopVideo) player.stopVideo(); } catch (e) {}
     try { audio.currentTime = 10; } catch (e) {}
     return nativePlay();
   }
@@ -44,7 +49,7 @@
     // if YouTube hasn't loaded after 4s, use the local file
     setTimeout(() => {
       if (usingYT && (!ready || (player.getPlayerState && player.getPlayerState() !== 1))) {
-        if (!ready || failed) fallback();
+        if ((!ready || failed) && !(player && player.getPlayerState && player.getPlayerState() === 1)) fallback();
       }
     }, 4000);
     return Promise.resolve();
